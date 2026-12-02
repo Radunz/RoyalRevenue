@@ -1,8 +1,8 @@
-## Interface: 120105, 120100, 120007, 120005
+## Interface: 120107, 120105, 120100, 120007, 120005
 ## Title: |cffd4af37Royal|r |cff6f9be0Revenue|r
 ## Notes: Lucro de craft (receitas, concentração, compras, vendas, fila, investimento) + livro-caixa de cada atividade. Cores da Pomerânia, da família Radünz.
 ## Author: Rafael Radünz
-## Version: 1.40.2
+## Version: 1.40.3
 ## SavedVariables: LucroCraftDB, LucroLivroDB, RoyalRevenueDB
 ## LoadSavedVariablesFirst: 1
 ## OptionalDeps: TradeSkillMaster, Auctionator, CraftSim

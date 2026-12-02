@@ -2036,3 +2036,20 @@ adianta: tenho que ter elas na bag para poder usar na dg."
 - Teste: **t137.lua** — a divisão do `Stock.InBags`, o caso exato do relato (precisa 20, bolsa 0,
   banco 20 → não diz que tem e não manda comprar), os cinco estados de bolsa/banco, o banco do bando
   contando como "pegar", o alt admitindo que não sabe, e a aba Comprar desenhando dentro do canvas.
+
+## v1.40.3 — interface 120107 (patch 12.1.7 do jogo)
+- O jogo subiu para **12.1.7** (build 71240, lido de `.build.info`), então a interface passa a ser
+  `120107`. Conferido por duas fontes independentes: 90 addons instalados já declaram `120107`
+  (incluindo `!BugGrabber` e Auctionator) e a página "Patch 12.1.7/API changes" da Warcraft Wiki
+  lista `TOC: 120107`.
+- `RoyalRevenue.toc`: `## Interface: 120107, 120105, 120100, 120007, 120005`. O valor novo entra
+  **primeiro** pelo mesmo motivo da v1.34.7 (`cut -d, -f1` no `Build release.json`).
+- Mudanças de API do 12.1.7 conferidas contra o código — nenhuma afeta o addon:
+  - **GUID ofuscado** (servidor e spawn ID de cast, criatura, veículo, pet e objeto): o único uso de
+    GUID é o de **item** no `OnLootReady` (`Livro/Ledger.lua`, `^Item%-` → `C_Item.GetItemIDByGUID`),
+    fora da lista.
+  - **`[Game]`/`[Family]` no `.toc` deixam de ser expandidos**: o `.toc` não usa nenhum dos dois.
+- Validação: os 37 arquivos do `.toc` existem; `check.sh` limpo; 106 saídas dos testes com **zero**
+  diferenças contra a v1.40.2. BugGrabber: os 3 erros do Royal Revenue registrados (18/10, 26/10,
+  04/11) são anteriores às correções da v1.40.0/v1.40.1; nenhum novo. O jogo ainda não foi aberto no
+  12.1.7 (`lastAddonVersion` = 120105), então falta o teste no jogo.
